@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NEURAL NOVA | AI Crop Disease Detection</title>
+
+<style>
+    .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f8f8ee;
+    color: #243b2a;
+}
+
+/* NAVBAR */
+
+header {
+    background: #153e2b;
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #d8ed9b;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 22px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #d8ed9b;
+}
+
+.language {
+    padding: 8px;
+    border-radius: 8px;
+    border: none;
+    background: #e5f0d0;
+    color: #153e2b;
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 520px;
+    padding: 90px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    flex-wrap: wrap;
+    background: linear-gradient(120deg, #153e2b, #35764a);
+    color: white;
+}
+
+.hero-content {
+    max-width: 580px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #d8ed9b;
+}
+
+.hero p {
+    line-height: 1.8;
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+.btn {
+    background: #e2bd59;
+    color: #183b29;
+    padding: 14px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-block;
+    border: none;
+    cursor: pointer;
+}
+
+.hero-icon {
+    font-size: 150px;
+    background: #ffffff15;
+    padding: 35px;
+    border-radius: 30px;
+}
+
+/* FEATURES */
+
+.features {
+    padding: 65px 8%;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 32px;
+    margin-bottom: 15px;
+    color: #153e2b;
+}
+
+.section-desc {
+    color: #657566;
+    margin-bottom: 35px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    padding: 30px 20px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px #00000010;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+}
+
+.card-icon {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    margin-bottom: 12px;
+    color: #24613b;
+}
+
+.card p {
+    color: #69766b;
+    line-height: 1.6;
+}
+
+/* DETECTION */
+
+.detection {
+    background: #eaf0dc;
+    padding: 70px 8%;
+    text-align: center;
+}
+
+.upload-box {
+    max-width: 650px;
+    margin: auto;
+    background: white;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px #00000010;
+}
+
+.upload-box input,
+.upload-box select {
+    width: 100%;
+    padding: 13px;
+    margin: 12px 0;
+    border: 1px solid #c9d6c4;
+    border-radius: 8px;
+}
+
+.upload-icon {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+#preview {
+    max-width: 100%;
+    max-height: 250px;
+    margin: 15px auto;
+    display: none;
+    border-radius: 12px;
+}
+
+#result {
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 10px;
+    background: #edf6e9;
+    display: none;
+    text-align: left;
+    line-height: 1.8;
+}
+
+/* ABOUT */
+
+.about {
+    padding: 70px 8%;
+    text-align: center;
+}
+
+.about p {
+    max-width: 800px;
+    margin: auto;
+    line-height: 1.9;
+    color: #657566;
+}
+
+/* FOOTER */
+
+footer {
+    background: #153e2b;
+    color: white;
+    text-align: center;
+    padding: 30px;
+    line-height: 2;
+}
+
+footer span {
+    color: #d8ed9b;
+}
+
+/* MOBILE */
+
+@media(max-width: 768px) {
+
+    header {
+        gap: 15px;
+    }
+
+    nav {
+        width: 100%;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 5px;
+    }
+
+    .hero h1 {
+        font-size: 35px;
+    }
+
+    .hero-icon {
+        font-size: 90px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+    <div class="logo">
+    <img src="logo\logo-images\logo.png.jpeg" alt="NEURAL NOVA Logo">
+    <h2>NEURAL NOVA</h2>
+</div>
+
+<!-- NAVIGATION -->
+
+<header>
+
+    <div class="logo">🌿 NEURAL NOVA</div>
+
+    <nav>
+        <a href="#home" data-i18n="home">Home</a>
+        <a href="#features" data-i18n="features">Features</a>
+        <a href="#detect" data-i18n="detect">Detect Disease</a>
+        <a href="#about" data-i18n="about">About</a>
+    </nav>
+
+    <select class="language" id="language">
+        <option value="en">English</option>
+        <option value="ta">தமிழ்</option>
+        <option value="hi">हिन्दी</option>
+        <option value="te">తెలుగు</option>
+        <option value="ml">മലയാളം</option>
+        <option value="kn">ಕನ್ನಡ</option>
+        <option value="bn">বাংলা</option>
+        <option value="mr">मराठी</option>
+    </select>
+
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <h1>
+            Smart Farming<br>
+            With <span>Artificial Intelligence</span>
+        </h1>
+
+        <p data-i18n="heroText">
+            Detect crop diseases early, protect your plants
+            and help farmers make smarter agricultural decisions
+            using Artificial Intelligence.
+        </p>
+
+        <a href="#detect" class="btn" data-i18n="start">
+            Start Detection →
+        </a>
+
+    </div>
+
+    <div class="hero-icon">🌾</div>
+
+</section>
+
+<!-- FEATURES -->
+
+<section class="features" id="features">
+
+    <h2 class="section-title" data-i18n="why">
+        Why NEURAL NOVA?
+    </h2>
+
+    <p class="section-desc">
+        Intelligent technology for better agriculture.
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="card-icon">🔬</div>
+            <h3>AI Detection</h3>
+            <p>Identify possible crop diseases using leaf images.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🌱</div>
+            <h3>Crop Protection</h3>
+            <p>Get useful disease prevention information.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🌐</div>
+            <h3>Indian Languages</h3>
+            <p>Access information in multiple Indian languages.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">👨‍🌾</div>
+            <h3>Farmer Friendly</h3>
+            <p>Simple and accessible agricultural assistance.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- DISEASE DETECTION -->
+
+<section class="detection" id="detect">
+
+    <h2 class="section-title" data-i18n="diseaseTitle">
+        Crop Disease Detection
+    </h2>
+
+    <p class="section-desc" data-i18n="uploadText">
+        Upload your crop leaf image to get started.
+    </p>
+
+    <div class="upload-box">
+
+        <div class="upload-icon">📸</div>
+
+        <h3 data-i18n="uploadTitle">
+            Upload Crop Image
+        </h3>
+
+        <p>Choose a clear image of the affected leaf.</p>
+
+        <input
+            type="file"
+            id="imageInput"
+            accept="image/*"
+            onchange="previewImage(event)"
+        >
+<!-- Camera Access Button -->
+<button type="button" onclick="document.getElementById('cameraInput').click()">
+    📸 Open Camera
+</button>
+
+<!-- Hidden Camera Input -->
+<input
+    type="file"
+    id="cameraInput"
+    accept="image/*"
+    capture="environment"
+    style="display:none"
+    onchange="previewImage(event)"
+>
+        <img id="preview" alt="Crop preview">
+
+        <select id="crop">
+
+            <option value="">Select Crop</option>
+            <option>Rice</option>
+            <option>Tomato</option>
+            <option>Onion</option>
+            <option>Cotton</option>
+            <option>Wheat</option>
+            <option>Potato</option>
+            <option>Chilli</option>
+            <option>Maize</option>
+
+        </select>
+
+        <br>
+
+        <button class="btn" onclick="detectDisease()">
+            🌿 Analyse Crop
+        </button>
+
+        <div id="result"></div>
+
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+
+    <h2 class="section-title">About NEURAL NOVA</h2>
+
+    <p>
+        NEURAL NOVA is an AI-powered agricultural assistance
+        platform designed to support Indian farmers.
+        Its goal is to make crop disease information easier
+        to understand through image-based detection and
+        multilingual support.
+
+        By combining Artificial Intelligence and agriculture,
+        the platform aims to encourage healthier crops and
+        smarter farming practices.
+    </p>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2>🌿 NEURAL NOVA</h2>
+
+    <p>Healthy Crops | Smart Farmers | Better Future</p>
+
+    <p>Designed for Indian Agriculture 🇮🇳</p>
+
+    <span>Powered by Artificial Intelligence</span>
+
+</footer>
+
+<script>
+
+// LANGUAGE TRANSLATION
+
+const translations = {
+
+en: {
+home:"Home",
+features:"Features",
+detect:"Detect Disease",
+about:"About",
+heroText:"Detect crop diseases early, protect your plants and help farmers make smarter agricultural decisions using Artificial Intelligence.",
+start:"Start Detection →",
+why:"Why NEURAL NOVA?",
+diseaseTitle:"Crop Disease Detection",
+uploadText:"Upload your crop leaf image to get started.",
+uploadTitle:"Upload Crop Image"
+},
+
+ta: {
+home:"முகப்பு",
+features:"சிறப்பம்சங்கள்",
+detect:"நோய் கண்டறிதல்",
+about:"எங்களைப் பற்றி",
+heroText:"செயற்கை நுண்ணறிவைப் பயன்படுத்தி பயிர் நோய்களை முன்கூட்டியே கண்டறிந்து விவசாயத்திற்கு உதவுங்கள்.",
+start:"கண்டறிய தொடங்குங்கள் →",
+why:"ஏன் NEURAL NOVA?",
+diseaseTitle:"பயிர் நோய் கண்டறிதல்",
+uploadText:"பயிரின் இலையை புகைப்படமாக பதிவேற்றவும்.",
+uploadTitle:"பயிர் புகைப்படத்தை பதிவேற்றவும்"
+},
+
+hi: {
+home:"होम",
+features:"विशेषताएँ",
+detect:"रोग पहचान",
+about:"हमारे बारे में",
+heroText:"कृत्रिम बुद्धिमत्ता की मदद से फसल की बीमारियों को जल्दी पहचानें और खेती को बेहतर बनाएं।",
+start:"जाँच शुरू करें →",
+why:"NEURAL NOVA क्यों?",
+diseaseTitle:"फसल रोग पहचान",
+uploadText:"अपनी फसल की पत्ती की तस्वीर अपलोड करें।",
+uploadTitle:"फसल की तस्वीर अपलोड करें"
+},
+
+te: {
+home:"హోమ్",
+features:"లక్షణాలు",
+detect:"వ్యాధి గుర్తింపు",
+about:"మా గురించి",
+heroText:"కృత్రిమ మేధస్సుతో పంట వ్యాధులను ముందుగానే గుర్తించి రైతులకు సహాయం చేయండి.",
+start:"గుర్తింపు ప్రారంభించండి →",
+why:"NEURAL NOVA ఎందుకు?",
+diseaseTitle:"పంట వ్యాధి గుర్తింపు",
+uploadText:"మీ పంట ఆకు చిత్రాన్ని అప్‌లోడ్ చేయండి.",
+uploadTitle:"పంట చిత్రాన్ని అప్‌లోడ్ చేయండి"
+},
+
+ml: {
+home:"ഹോം",
+features:"സവിശേഷതകൾ",
+detect:"രോഗം കണ്ടെത്തുക",
+about:"ഞങ്ങളെക്കുറിച്ച്",
+heroText:"നിർമ്മിത ബുദ്ധി ഉപയോഗിച്ച് വിള രോഗങ്ങൾ നേരത്തെ തിരിച്ചറിയുക.",
+start:"പരിശോധന ആരംഭിക്കുക →",
+why:"എന്തുകൊണ്ട് NEURAL NOVA?",
+diseaseTitle:"വിള രോഗം കണ്ടെത്തൽ",
+uploadText:"വിളയുടെ ഇലയുടെ ചിത്രം അപ്‌ലോഡ് ചെയ്യുക.",
+uploadTitle:"വിളയുടെ ചിത്രം അപ്‌ലോഡ് ചെയ്യുക"
+},
+
+kn: {
+home:"ಮುಖಪುಟ",
+features:"ವೈಶಿಷ್ಟ್ಯಗಳು",
+detect:"ರೋಗ ಪತ್ತೆ",
+about:"ನಮ್ಮ ಬಗ್ಗೆ",
+heroText:"ಕೃತಕ ಬುದ್ಧಿಮತ್ತೆಯ ಮೂಲಕ ಬೆಳೆ ರೋಗಗಳನ್ನು ಮೊದಲೇ ಗುರುತಿಸಿ.",
+start:"ಪತ್ತೆ ಪ್ರಾರಂಭಿಸಿ →",
+why:"NEURAL NOVA ಏಕೆ?",
+diseaseTitle:"ಬೆಳೆ ರೋಗ ಪತ್ತೆ",
+uploadText:"ಬೆಳೆ ಎಲೆಯ ಚಿತ್ರವನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ.",
+uploadTitle:"ಬೆಳೆ ಚಿತ್ರವನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ"
+},
+
+bn: {
+home:"হোম",
+features:"বৈশিষ্ট্য",
+detect:"রোগ শনাক্তকরণ",
+about:"আমাদের সম্পর্কে",
+heroText:"কৃত্রিম বুদ্ধিমত্তার সাহায্যে ফসলের রোগ দ্রুত শনাক্ত করুন।",
+start:"শনাক্তকরণ শুরু করুন →",
+why:"NEURAL NOVA কেন?",
+diseaseTitle:"ফসলের রোগ শনাক্তকরণ",
+uploadText:"আপনার ফসলের পাতার ছবি আপলোড করুন।",
+uploadTitle:"ফসলের ছবি আপলোড করুন"
+},
+
+mr: {
+home:"मुख्यपृष्ठ",
+features:"वैशिष्ट्ये",
+detect:"रोग ओळख",
+about:"आमच्याबद्दल",
+heroText:"कृत्रिम बुद्धिमत्तेच्या मदतीने पिकांचे रोग लवकर ओळखा.",
+start:"तपासणी सुरू करा →",
+why:"NEURAL NOVA का?",
+diseaseTitle:"पीक रोग ओळख",
+uploadText:"तुमच्या पिकाच्या पानाचा फोटो अपलोड करा.",
+uploadTitle:"पिकाचा फोटो अपलोड करा"
+}
+
+};
+
+
+// CHANGE LANGUAGE
+
+document.getElementById("language").addEventListener("change", function() {
+
+    let lang = this.value;
+
+    document.querySelectorAll("[data-i18n]").forEach(element => {
+
+        let key = element.getAttribute("data-i18n");
+
+        if(translations[lang] && translations[lang][key]) {
+            element.innerText = translations[lang][key];
+        }
+
+    });
+
+});
+
+
+// IMAGE PREVIEW
+
+function previewImage(event) {
+
+    let file = event.target.files[0];
+
+    if(!file) return;
+
+    let preview = document.getElementById("preview");
+
+    preview.src = URL.createObjectURL(file);
+
+    preview.style.display = "block";
+
+}
+
+
+// DEMO DETECTION
+
+function detectDisease() {
+
+    let image = document.getElementById("imageInput").files[0];
+
+    let crop = document.getElementById("crop").value;
+
+    let result = document.getElementById("result");
+
+    if(!image) {
+        alert("Please upload a crop image!");
+        return;
+    }
+
+    if(!crop) {
+        alert("Please select a crop!");
+        return;
+    }
+
+    result.style.display = "block";
+
+    result.innerHTML = `
+        <h3>🌿 Image Uploaded Successfully!</h3>
+
+        <p><b>Selected Crop:</b> ${crop}</p>
+
+        <p><b>Status:</b> Ready for AI Analysis</p>
+
+        <p>
+        <b>Next Step:</b> Connect a trained AI crop disease
+        classification model to identify the actual disease.
+        </p>
+
+        <p style="color:#b16a16">
+        Note: This frontend demo does not perform real disease
+        detection yet.
+        </p>
+    `;
+
+}
+
+</script>
+
+</body>
+</html>
